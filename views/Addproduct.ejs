@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product</title>
+</head>
+<body>
+  <%- include("Navbar.ejs") %>
+
+  <div class="container w-50 mt-5">
+    <div class="border p-4 rounded-0 shadow-sm">
+      <h2 class="text-center">Add Product</h2>
+
+      <form action="/saveproduct" method="POST">
+        <div class="form-group">
+          <input type="text" name="pname" placeholder="Enter Product Name" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+          <select name="cid" class="form-control" required>
+            <option value="" disabled selected>Select Category</option>
+            <% getca.forEach((item) => { %>
+              <option value="<%= item.cid %>"><%= item.name %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <input type="submit" value="Add Product" class="btn btn-primary w-100" />
+        </div>
+      </form>
+
+      <% if (msg) { %>
+        <label class="text-center text-success d-block"><%= msg %></label>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>
