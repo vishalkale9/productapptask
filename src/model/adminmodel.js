@@ -53,3 +53,95 @@ exports.updatecategory = (cid, name) => {
     });
   });
 };
+
+//product section started
+exports.getcategory=(()=>{
+    return new Promise((resolve,reject)=>{
+        conn.query("select * from category",(err,result)=>{
+            if(err)
+            {
+                reject(err);
+            }else{
+                resolve(result);
+            }
+        })
+    })
+})
+
+exports.saveproduct=((...saveprod)=>{
+    return new Promise((resolve,reject)=>{
+        conn.query("insert into product values('0',?,?)",[...saveprod],(err,result)=>{
+            if(err)
+            {
+                reject(err);
+            }else{
+                resolve(result);
+            }
+        })
+    })
+})
+
+exports.viewprod=(()=>{
+    return new Promise((resolve,reject)=>{
+        conn.query("select p.pid,p.pname,c.name from product p join category c on p.cid=c.cid",(err,result)=>{
+            if(err)
+            {
+                reject(err);
+            }else{
+                resolve(result);
+            }
+        })
+    })
+})
+
+exports.getupcateprod=(()=>{
+    return new Promise((resolve,reject)=>{
+        conn.query("select * from category",(err,result)=>{
+            if(err)
+            {
+                reject(err);
+            }else{
+                resolve(result);
+            }
+        })
+    })
+})
+
+exports.getproduct=((pid)=>{
+    return new Promise((resolve,reject)=>{
+        conn.query("select * from product where pid=?",[pid],(err,result)=>{
+            if(err)
+            {
+                reject(err);
+            }else{
+                resolve(result);
+            }
+        })
+    })
+})
+
+exports.finalupdateproduct=((...saveupdateproduct)=>{
+    return new Promise((resolve,reject)=>{
+        conn.query("update product set pname=?,cid=? where pid=?",[...saveupdateproduct],(err,result)=>{
+            if(err)
+            {
+                reject(err);
+            }else{
+                resolve(result);
+            }
+        })
+    })
+})
+
+exports.deleteproduct=((pid)=>{
+    return new Promise((resolve,reject)=>{
+        conn.query("delete from product where pid=?",[pid],(err,result)=>{
+            if(err)
+            {
+                reject(err)
+            }else{
+                resolve(result);
+            }
+        })
+    })
+})
